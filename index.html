@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <style>
+        /* إعدادات الصفحة الأساسية */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            padding: 40px 80px;
+        }
+
+        /* لضمان مظهر ممتاز على الشاشات المتوسطة والصغيرة */
+        @media (max-width: 1024px) {
+            body {
+                padding: 30px 40px;
+            }
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 20px;
+            }
+        }
+
+        /* الهيدر والخط الأفقي */
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e5e5e5; /* الخط الأفقي النحيف */
+            margin-bottom: 40px;
+        }
+
+        .portfolio-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0c2b31; /* لون زيتي داكن قريب من التصميم */
+        }
+
+        /* ستايل الكبسة العلوية */
+        .all-projects-btn {
+            background-color: #e0e0e0;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 22px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .all-projects-btn:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-1px);
+        }
+
+        /* شبكة عرض الصور (Grid) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* كارد المشروع */
+        .project-card {
+            position: relative;
+            aspect-ratio: 1 / 1; /* جعل الكارد مربع بنسبة متناسقة */
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* الصورة الأساسية داخل الكارد */
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* طبقة التظليل عند الـ Hover (Overlay) */
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0); /* تبدأ شفافة تماماً */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.4s ease;
+            z-index: 2;
+        }
+
+        /* النصوص الافتراضية أسفل الكارد */
+        .project-title {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            z-index: 3;
+            pointer-events: none; /* لا تعيق حركة الماوس */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.3s ease;
+        }
+
+        /* زر View Project المخفي افتراضياً */
+        .view-project-btn {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            padding: 14px 28px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-radius: 30px;
+            text-decoration: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* تأثيرات الـ Hover */
+        
+        /* 1. زوم خفيف على الصورة */
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        /* 2. تعتيم الخلفية تدريجياً */
+        .project-card:hover .project-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3. إظهار زر View Project وحركته الإنزلاقية */
+        .project-card:hover .view-project-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 4. إخفاء العنوان الأساسي بنعومة عند ظهور الزر لعدم تشتيت العين */
+        .project-card:hover .project-title {
+            opacity: 0;
+        }
+
+        /* تأثير إضافي عند تمرير الماوس فوق زر View Project نفسه */
+        .view-project-btn:hover {
+            background-color: #0c2b31;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="portfolio-header">
+        <h2>Our Portfolio</h2>
+        <a href="/all-projects" class="all-projects-btn">All Projects</a>
+    </header>
+
+    <main class="portfolio-grid">
+
+        <div class="project-card" onclick="window.location.href='/project/l112-palm-jumeirah'">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800" alt="L112 Palm Jumeirah" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/l112-palm-jumeirah" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">L112 Palm Jumeirah</h3>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='/project/meadows-type-1'">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800" alt="Meadows Type 1" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/meadows-type-1" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">Meadows Type 1</h3>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='/project/standalone-villa'">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=800" alt="Standalone Villa" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/standalone-villa" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">Standalone Villa</h3>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='/project/type-9'">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" alt="Type 9" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/type-9" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">Type 9</h3>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='/project/hattan-l1'">
+            <img src="https://plus.unsplash.com/premium_photo-1670076513880-f58e3c377903?q=80&w=1018&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hattan L1" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/hattan-l1" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">Hattan L1</h3>
+        </div>
+
+        <div class="project-card" onclick="window.location.href='/project/meadows-1-dubai'">
+            <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&q=80&w=800" alt="Meadows 1, Dubai" class="project-image">
+            <div class="project-overlay">
+                <a href="/project/meadows-1-dubai" class="view-project-btn">View Project</a>
+            </div>
+            <h3 class="project-title">Meadows 1, Dubai</h3>
+        </div>
+
+    </main>
+
+</body>
+</html>
